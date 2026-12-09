@@ -1,0 +1,15 @@
+{
+  "ping": "سرعة الاستجابة",
+  "voice_required": "❌ يجب دخول قناة صوتية أولًا.",
+  "voice_permission": "❌ لا أملك صلاحية الدخول.",
+  "voice_joined": "✅ تم الدخول إلى",
+  "voice_failed": "❌ تعذر الاتصال بالقناة الصوتية.",
+  "voice_not_connected": "❌ لست في قناة صوتية.",
+  "voice_left": "✅ تمت مغادرة القناة الصوتية.",
+  "language_title": "إعدادات اللغة",
+  "language_description": "اختر اللغة التي تريد استخدامها.",
+  "language_placeholder": "اختر اللغة",
+  "language_same": "❌ أنت تستخدم هذه اللغة بالفعل.",
+  "no_permission": "❌ لا تملك الصلاحية المطلوبة.",
+  "not_yours": "❌ هذه القائمة ليست لك."
+}
