@@ -1,9 +1,11 @@
+
 const {
   SlashCommandBuilder,
   EmbedBuilder
 } = require("discord.js");
 
 const { getLanguage } = require("../../utils/language");
+const E = require("../../utils/emojis");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -18,52 +20,36 @@ module.exports = {
     const t = (a, e) => ar ? a : e;
 
     const start = Date.now();
-
-    const payload = {
-      content: t("جارٍ الفحص...", "Measuring latency...")
-    };
-
     let message;
 
     if (ctx.type === "slash") {
       await ctx.interaction.deferReply();
     } else {
-      message = await ctx.message.reply(payload);
+      message = await ctx.message.reply({
+        content: `${E.Clock} ${t(
+          "جارٍ الفحص...",
+          "Measuring latency..."
+        )}`
+      });
     }
 
     const response = Date.now() - start;
     const ping = ctx.client.ws.ping;
-
-    const status = ping < 0
-      ? t("⚪ غير متاح", "⚪ Unavailable")
-      : ping < 100
-        ? t("🟢 اتصال ممتاز", "🟢 Excellent Connection")
-        : ping < 200
-          ? t("🟡 اتصال جيد", "🟡 Good Connection")
-          : t("🔴 اتصال بطيء", "🔴 Slow Connection");
+    const gateway = ping < 0 ? "N/A" : `${ping} ms`;
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(`${ctx.client.user.username} — Latency`)
-      .addFields(
-        {
-          name: "Gateway",
-          value: `\`${ping < 0 ? "N/A" : ping + " ms"}\``,
-          inline: true
-        },
-        {
-          name: "Response",
-          value: `\`${response} ms\``,
-          inline: true
-        },
-        {
-          name: t("الحالة", "Status"),
-          value: status
-        }
-      )
+      .setColor("#AFC1E2")
+      .setTitle(`${E.Ping} ${t(
+        "حالة الاتصال",
+        "Connection Status"
+      )}`)
+      .setDescription([
+        `**${t("البوابة", "Gateway")}:** \`${gateway}\``,
+        `**${t("الاستجابة", "Response")}:** \`${response} ms\``
+      ].join("\n"))
       .setFooter({
-        text: `${ctx.client.user.username} • System Status`,
-        iconURL: ctx.client.user.displayAvatarURL()
+        text: ctx.user.username,
+        iconURL: ctx.user.displayAvatarURL()
       })
       .setTimestamp();
 
@@ -72,8 +58,9 @@ module.exports = {
       embeds: [embed]
     };
 
-    if (ctx.type === "slash")
+    if (ctx.type === "slash") {
       return ctx.interaction.editReply(result);
+    }
 
     return message.edit(result);
   }
