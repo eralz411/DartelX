@@ -11,9 +11,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("ping")
     .setDescription("Check bot latency")
-    .setDescriptionLocalizations({
-      ar: "فحص سرعة استجابة البوت"
-    }),
+    ,
 
   async execute(ctx) {
     const ar = getLanguage(ctx) === "ar";

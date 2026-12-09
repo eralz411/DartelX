@@ -9,7 +9,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("serverinfo")
     .setDescription("Display server information")
-    .setDescriptionLocalizations({ ar: "عرض معلومات الخادم" }),
+    ,
 
   async execute(ctx) {
     const ar = getLanguage(ctx) === "ar";

@@ -12,9 +12,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("role")
     .setDescription("Add or remove a member role")
-    .setDescriptionLocalizations({
-      ar: "إضافة أو إزالة رتبة"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ManageRoles
     )

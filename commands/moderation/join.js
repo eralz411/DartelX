@@ -18,9 +18,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("join")
     .setDescription("Join your voice channel")
-    .setDescriptionLocalizations({
-      ar: "الانضمام إلى القناة الصوتية"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.Administrator
     ),

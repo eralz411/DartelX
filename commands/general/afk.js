@@ -10,7 +10,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("afk")
     .setDescription("Toggle AFK status")
-    .setDescriptionLocalizations({ ar: "تفعيل أو إلغاء وضع الغياب" })
+
     .addStringOption(o => o
       .setName("reason")
       .setDescription("AFK reason")

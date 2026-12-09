@@ -19,9 +19,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("lang")
     .setDescription("Change bot language")
-    .setDescriptionLocalizations({
-      ar: "تغيير لغة البوت"
-    })
+
     .addBooleanOption(option =>
       option
         .setName("server")

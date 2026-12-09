@@ -12,9 +12,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("kick")
     .setDescription("Kick a member")
-    .setDescriptionLocalizations({
-      ar: "طرد عضو من الخادم"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.KickMembers
     )

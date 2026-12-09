@@ -10,7 +10,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("botinfo")
     .setDescription("Display bot information")
-    .setDescriptionLocalizations({ ar: "عرض معلومات البوت" }),
+    ,
 
   async execute(ctx) {
     const ar = getLanguage(ctx) === "ar";

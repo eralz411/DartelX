@@ -15,9 +15,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("leave")
     .setDescription("Leave the voice channel")
-    .setDescriptionLocalizations({
-      ar: "مغادرة القناة الصوتية"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.Administrator
     ),

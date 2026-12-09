@@ -215,9 +215,7 @@ module.exports = {
     data: new SlashCommandBuilder()
         .setName("add-reply")
         .setDescription("Manage automatic replies")
-        .setDescriptionLocalizations({
-            ar: "إدارة الردود التلقائية"
-        })
+
         .setDefaultMemberPermissions(
             PermissionFlagsBits.Administrator
         ),

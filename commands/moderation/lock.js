@@ -11,9 +11,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("lock")
     .setDescription("Lock the channel")
-    .setDescriptionLocalizations({
-      ar: "قفل القناة"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ManageChannels
     ),

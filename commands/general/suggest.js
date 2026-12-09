@@ -18,9 +18,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("suggest")
     .setDescription("Submit a suggestion")
-    .setDescriptionLocalizations({
-      ar: "إرسال اقتراح"
-    })
+
     .addStringOption(o => o
       .setName("suggestion")
       .setDescription("Your suggestion")

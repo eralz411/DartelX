@@ -9,7 +9,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("userinfo")
     .setDescription("Display user information")
-    .setDescriptionLocalizations({ ar: "عرض معلومات المستخدم" })
+
     .addUserOption(o => o
       .setName("user")
       .setDescription("Select a user")

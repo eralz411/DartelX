@@ -11,9 +11,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("ban")
     .setDescription("Ban a member")
-    .setDescriptionLocalizations({
-      ar: "حظر عضو من الخادم"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.BanMembers
     )

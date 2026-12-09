@@ -12,9 +12,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("timeout")
     .setDescription("Timeout a member")
-    .setDescriptionLocalizations({
-      ar: "إسكات عضو مؤقتًا"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ModerateMembers
     )

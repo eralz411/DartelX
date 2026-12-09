@@ -20,11 +20,7 @@ module.exports = {
 
     .setDescription("Unban a user")
 
-    .setDescriptionLocalizations({
 
-      ar: "إلغاء حظر مستخدم"
-
-    })
 
     .setDefaultMemberPermissions(
 

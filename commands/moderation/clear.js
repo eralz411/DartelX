@@ -12,9 +12,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("clear")
     .setDescription("Delete messages")
-    .setDescriptionLocalizations({
-      ar: "حذف الرسائل"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ManageMessages
     )

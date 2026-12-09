@@ -12,9 +12,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("untimeout")
     .setDescription("Remove a member's timeout")
-    .setDescriptionLocalizations({
-      ar: "إلغاء الإسكات المؤقت لعضو"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ModerateMembers
     )

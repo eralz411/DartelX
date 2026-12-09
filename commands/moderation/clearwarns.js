@@ -13,9 +13,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("clearwarns")
     .setDescription("Clear member warnings")
-    .setDescriptionLocalizations({
-      ar: "مسح تحذيرات عضو"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ModerateMembers
     )

@@ -139,9 +139,7 @@ module.exports = {
     data: new SlashCommandBuilder()
         .setName("setup")
         .setDescription("Configure server systems")
-        .setDescriptionLocalizations({
-            ar: "إعداد أنظمة الخادم"
-        })
+
         .setDefaultMemberPermissions(
             PermissionFlagsBits.Administrator
         ),

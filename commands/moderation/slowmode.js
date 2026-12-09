@@ -11,9 +11,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("slowmode")
     .setDescription("Set channel slowmode")
-    .setDescriptionLocalizations({
-      ar: "تحديد الوضع البطيء"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ManageChannels
     )

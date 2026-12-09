@@ -9,7 +9,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("avatar")
     .setDescription("Display a user's avatar")
-    .setDescriptionLocalizations({ ar: "عرض صورة المستخدم" })
+
     .addUserOption(o => o
       .setName("user")
       .setDescription("Select a user")

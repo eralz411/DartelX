@@ -12,9 +12,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("nickname")
     .setDescription("Change member nickname")
-    .setDescriptionLocalizations({
-      ar: "تغيير لقب عضو"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ManageNicknames
     )

@@ -13,9 +13,7 @@ module.exports = {
   data: new SlashCommandBuilder()
     .setName("warn")
     .setDescription("Warn a member")
-    .setDescriptionLocalizations({
-      ar: "تحذير عضو"
-    })
+
     .setDefaultMemberPermissions(
       PermissionFlagsBits.ModerateMembers
     )
