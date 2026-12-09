@@ -1,0 +1,15 @@
+{
+  "ping": "Pong",
+  "voice_required": "❌ Join a voice channel first.",
+  "voice_permission": "❌ I cannot join this channel.",
+  "voice_joined": "✅ Joined",
+  "voice_failed": "❌ Unable to connect to the voice channel.",
+  "voice_not_connected": "❌ I am not in a voice channel.",
+  "voice_left": "✅ Left the voice channel.",
+  "language_title": "Language Settings",
+  "language_description": "Choose your preferred language.",
+  "language_placeholder": "Select a language",
+  "language_same": "❌ You already use this language.",
+  "no_permission": "❌ You lack the required permission.",
+  "not_yours": "❌ This menu is not yours."
+}
