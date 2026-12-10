@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits
@@ -23,15 +24,15 @@ module.exports = {
     if (!ctx.channel.permissionsFor(ctx.member)?.has(
       PermissionFlagsBits.ManageChannels
     ))
-      return ctx.reply(t("❌ لا تملك الصلاحية.", "❌ Missing permission."));
+      return ctx.reply(t(icon(E.Cross, "لا تملك الصلاحية."), icon(E.Cross, "Missing permission.")));
 
     if (!ctx.channel.permissionsFor(ctx.guild.members.me)?.has(
       PermissionFlagsBits.ManageRoles
     ))
-      return ctx.reply(t("❌ لا أملك الصلاحية.", "❌ Bot lacks permission."));
+      return ctx.reply(t(icon(E.Cross, "لا أملك الصلاحية."), icon(E.Cross, "Bot lacks permission.")));
 
     if (!ctx.channel.permissionOverwrites)
-      return ctx.reply(t("❌ قناة غير مدعومة.", "❌ Unsupported channel."));
+      return ctx.reply(t(icon(E.Cross, "قناة غير مدعومة."), icon(E.Cross, "Unsupported channel.")));
 
     await ctx.channel.permissionOverwrites.edit(
       ctx.guild.roles.everyone,
@@ -39,8 +40,8 @@ module.exports = {
     );
 
     return ctx.reply(t(
-      "🔓 تم رفع قفل القناة.",
-      "🔓 Channel unlocked."
+      icon(E.Unlock, "تم رفع قفل القناة."),
+      icon(E.Unlock, "Channel unlocked.")
     ));
   }
 };

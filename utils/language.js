@@ -17,9 +17,16 @@ let database = {
 };
 
 if (fs.existsSync(file)) {
-  database = JSON.parse(
-    fs.readFileSync(file, "utf8")
-  );
+  try {
+    const value = JSON.parse(
+      fs.readFileSync(file, "utf8")
+    );
+
+    if (value && typeof value === "object")
+      database = value;
+  } catch (error) {
+    console.error("Unable to read language data:", error);
+  }
 
   database.users ??= {};
   database.guilds ??= {};

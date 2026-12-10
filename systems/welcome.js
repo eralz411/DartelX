@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../utils/ui");
 const { EmbedBuilder } = require("discord.js");
 const { getSettings } = require("../utils/settings");
 const { getLanguage } = require("../utils/language");
@@ -18,8 +19,8 @@ module.exports = async function welcome(member) {
   }) === "ar";
 
   const embed = new EmbedBuilder()
-    .setColor("#A46A4E")
-    .setTitle(ar ? "أهلًا بك!" : "Welcome!")
+    .setColor(COLOR)
+    .setTitle(icon(E.Welcome, ar ? "أهلًا بك!" : "Welcome!"))
     .setDescription(ar
       ? `مرحبًا <@${member.id}> في **${guild.name}**.`
       : `Welcome <@${member.id}> to **${guild.name}**.`)

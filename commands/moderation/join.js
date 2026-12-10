@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -31,8 +32,8 @@ module.exports = {
       PermissionFlagsBits.Administrator
     )) {
       return ctx.reply(t(
-        "❌ هذا الأمر مخصص للمسؤولين فقط.",
-        "❌ Administrator permission is required."
+        icon(E.Cross, "هذا الأمر مخصص للمسؤولين فقط."),
+        icon(E.Cross, "Administrator permission is required.")
       ));
     }
 
@@ -40,15 +41,15 @@ module.exports = {
 
     if (!channel) {
       return ctx.reply(t(
-        "❌ انضم إلى قناة صوتية أولًا.",
-        "❌ Join a voice channel first."
+        icon(E.Cross, "انضم إلى قناة صوتية أولًا."),
+        icon(E.Cross, "Join a voice channel first.")
       ));
     }
 
     if (!channel.joinable) {
       return ctx.reply(t(
-        "❌ لا يمكنني الانضمام إلى هذه القناة.",
-        "❌ I cannot join this channel."
+        icon(E.Cross, "لا يمكنني الانضمام إلى هذه القناة."),
+        icon(E.Cross, "I cannot join this channel.")
       ));
     }
 
@@ -78,8 +79,8 @@ module.exports = {
       );
 
       return ctx.reply(t(
-        `✅ تم الانضمام إلى ${channel.name}.`,
-        `✅ Joined ${channel.name}.`
+        icon(E.Check, `تم الانضمام إلى ${channel.name}.`),
+        icon(E.Check, `Joined ${channel.name}.`)
       ));
 
     } catch (error) {
@@ -91,8 +92,8 @@ module.exports = {
       }
 
       return ctx.reply(t(
-        "❌ تعذر الاتصال بالقناة الصوتية.",
-        "❌ Failed to connect to voice channel."
+        icon(E.Cross, "تعذر الاتصال بالقناة الصوتية."),
+        icon(E.Cross, "Failed to connect to voice channel.")
       ));
     }
   }

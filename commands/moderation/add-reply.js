@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
     SlashCommandBuilder,
     EmbedBuilder,
@@ -26,7 +27,6 @@ const {
     MAX_REPLIES
 } = require("../../utils/autoreply");
 
-const COLOR = "#8B5CF6";
 const cooldowns = new Map();
 
 function panel(guild, user) {
@@ -37,11 +37,12 @@ function panel(guild, user) {
 
     const embed = new EmbedBuilder()
         .setColor(COLOR)
-        .setTitle(t("الردود التلقائية", "Auto Replies"))
+        .setTitle(icon(E.Reply, t("الردود التلقائية", "Auto Replies")))
         .setDescription(t(
             "تحكم بالردود التلقائية الخاصة بالخادم.",
             "Manage your server's automatic replies."
         ))
+        .setFooter({ text: "DartelX • Auto Replies" })
         .addFields(
             {
                 name: t("إجمالي الردود", "Total Replies"),
@@ -175,7 +176,8 @@ function picker(interaction, action, page = 0) {
                 .setCustomId(
                     `add-reply:${owner}:page:${action}:${page - 1}`
                 )
-                .setLabel("◀")
+                .setEmoji(icon(E.Back))
+                .setLabel(" ")
                 .setStyle(ButtonStyle.Secondary)
                 .setDisabled(page === 0),
 
@@ -183,7 +185,8 @@ function picker(interaction, action, page = 0) {
                 .setCustomId(
                     `add-reply:${owner}:page:${action}:${page + 1}`
                 )
-                .setLabel("▶")
+                .setEmoji(icon(E.Next))
+                .setLabel(" ")
                 .setStyle(ButtonStyle.Secondary)
                 .setDisabled(page >= pages - 1),
 
@@ -197,7 +200,7 @@ function picker(interaction, action, page = 0) {
         embeds: [
             new EmbedBuilder()
                 .setColor(COLOR)
-                .setTitle(ar ? "اختر ردًا" : "Select a Reply")
+                .setTitle(icon(E.Reply, ar ? "اختر ردًا" : "Select a Reply"))
                 .setFooter({
                     text: `${page + 1}/${pages}`
                 })
@@ -228,8 +231,8 @@ module.exports = {
         )) {
             return ctx.reply(
                 ar
-                    ? "❌ هذا الأمر مخصص للإدارة."
-                    : "❌ Administrator only."
+                    ? icon(E.Cross, "هذا الأمر مخصص للإدارة.")
+                    : icon(E.Cross, "Administrator only.")
             );
         }
 
@@ -258,8 +261,8 @@ module.exports = {
             )
         ) {
             return say(t(
-                "❌ لا تملك الصلاحية.",
-                "❌ Access denied."
+                icon(E.Cross, "لا تملك الصلاحية."),
+                icon(E.Cross, "Access denied.")
             ));
         }
 
@@ -275,8 +278,8 @@ module.exports = {
         if (action === "add") {
             if (replies.length >= MAX_REPLIES) {
                 return say(t(
-                    "❌ وصلت إلى الحد الأقصى.",
-                    "❌ Reply limit reached."
+                    icon(E.Cross, "وصلت إلى الحد الأقصى."),
+                    icon(E.Cross, "Reply limit reached.")
                 ));
             }
 
@@ -307,8 +310,8 @@ module.exports = {
 
             if (!result) {
                 return say(t(
-                    "❌ تعذر الحفظ. تحقق من البيانات وعدم تكرار الكلمة.",
-                    "❌ Unable to save. Check for invalid or duplicate triggers."
+                    icon(E.Cross, "تعذر الحفظ. تحقق من البيانات وعدم تكرار الكلمة."),
+                    icon(E.Cross, "Unable to save. Check for invalid or duplicate triggers.")
                 ));
             }
 
@@ -317,8 +320,8 @@ module.exports = {
             }
 
             return say(t(
-                "✅ تم حفظ الرد.",
-                "✅ Reply saved."
+                icon(E.Check, "تم حفظ الرد."),
+                icon(E.Check, "Reply saved.")
             ));
         }
 
@@ -336,17 +339,18 @@ module.exports = {
                 embeds.push(
                     new EmbedBuilder()
                         .setColor(COLOR)
-                        .setTitle(t(
+                        .setTitle(icon(E.Reply, t(
                             "الردود التلقائية",
                             "Automatic Replies"
-                        ))
+                        )))
                         .setDescription(
                             replies.slice(i, i + 15)
                                 .map((r, j) =>
-                                    `${i + j + 1}. ${r.enabled ? "🟢" : "🔴"} ${r.trigger}`
+                                    `${i + j + 1}. ${r.enabled ? icon(E.Check) : icon(E.Cross)} ${r.trigger}`
                                 )
                                 .join("\n")
                         )
+                        .setFooter({ text: "DartelX • Auto Replies" })
                 );
             }
 
@@ -393,8 +397,8 @@ module.exports = {
 
             if (!reply) {
                 return say(t(
-                    "❌ الرد غير موجود.",
-                    "❌ Reply not found."
+                    icon(E.Cross, "الرد غير موجود."),
+                    icon(E.Cross, "Reply not found.")
                 ));
             }
 
@@ -417,11 +421,12 @@ module.exports = {
                     embeds: [
                         new EmbedBuilder()
                             .setColor(COLOR)
-                            .setTitle(t(
+                            .setTitle(icon(E.Trash, t(
                                 "تأكيد حذف الرد",
                                 "Confirm Deletion"
-                            ))
+                            )))
                             .setDescription(reply.trigger)
+                            .setFooter({ text: "DartelX • Auto Replies" })
                     ],
                     components: [
                         new ActionRowBuilder()

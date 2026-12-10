@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits
@@ -28,8 +29,8 @@ module.exports = {
       PermissionFlagsBits.Administrator
     )) {
       return ctx.reply(t(
-        "❌ هذا الأمر مخصص للمسؤولين فقط.",
-        "❌ Administrator permission is required."
+        icon(E.Cross, "هذا الأمر مخصص للمسؤولين فقط."),
+        icon(E.Cross, "Administrator permission is required.")
       ));
     }
 
@@ -39,16 +40,16 @@ module.exports = {
 
     if (!connection) {
       return ctx.reply(t(
-        "❌ البوت غير متصل بقناة صوتية.",
-        "❌ The bot is not connected to voice."
+        icon(E.Cross, "البوت غير متصل بقناة صوتية."),
+        icon(E.Cross, "The bot is not connected to voice.")
       ));
     }
 
     connection.destroy();
 
     return ctx.reply(t(
-      "✅ تمت مغادرة القناة الصوتية.",
-      "✅ Left the voice channel."
+      icon(E.Check, "تمت مغادرة القناة الصوتية."),
+      icon(E.Check, "Left the voice channel.")
     ));
   }
 };

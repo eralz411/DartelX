@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../utils/ui");
 const { EmbedBuilder } = require("discord.js");
 const { addXP, MAX_LEVEL } = require("../utils/levels");
 const { getSettings } = require("../utils/settings");
@@ -14,7 +15,8 @@ module.exports = async function leveling(message) {
 
     const result = addXP(
         message.guild.id,
-        message.author.id
+        message.author.id,
+        message.content
     );
 
     if (!result?.leveledUp) return;
@@ -27,12 +29,12 @@ module.exports = async function leveling(message) {
     const ar = lang === "ar";
 
     const embed = new EmbedBuilder()
-        .setColor("#8B5CF6")
+        .setColor(COLOR)
         .setAuthor({
             name: message.author.username,
             iconURL: message.author.displayAvatarURL()
         })
-        .setTitle(ar ? "تهانينا!" : "Congratulations!")
+        .setTitle(icon(E.Trophy, ar ? "تهانينا!" : "Congratulations!"))
         .setDescription(
             ar
                 ? `لقد وصلت إلى المستوى **${result.level}**!`

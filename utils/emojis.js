@@ -48,17 +48,6 @@ const icons = {
     Send: ["IMG_9190", "1580330437555920926"],
     Download: ["IMG_9211", "1580331954803318784"],
 
-    // Music
-    Music: ["IMG_9203", "1580330384833646622"],
-    Play: ["IMG_9207", "1580330394140811395"],
-    Pause: ["IMG_9225", "1580331721126060043"],
-    Stop: ["IMG_9227", "1580331725433610260"],
-    Skip: ["IMG_9214", "1580331717594447892"],
-    Loop: ["IMG_9208", "1580330391166787715"],
-    Shuffle: ["IMG_9168", "1580332038169428019"],
-    Volume: ["IMG_9184", "1580330454035341452"],
-    Queue: ["IMG_9200", "1580330409399550033"],
-
     // Games & Economy
     Coin: ["IMG_9164", "1580332052111298650"],
     Shop: ["IMG_9185", "1580330451254644736"],
@@ -92,6 +81,5 @@ emojis.Delete = emojis.Trash;
 emojis.Timeout = emojis.Clock;
 emojis.Moderation = emojis.ShieldCheck;
 emojis.Systems = emojis.Settings;
-emojis.Resume = emojis.Play;
 
 module.exports = Object.freeze(emojis);

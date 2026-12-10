@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 
 const {
   SlashCommandBuilder,
@@ -5,7 +6,6 @@ const {
 } = require("discord.js");
 
 const { getLanguage } = require("../../utils/language");
-const E = require("../../utils/emojis");
 
 module.exports = {
   data: new SlashCommandBuilder()
@@ -36,7 +36,7 @@ module.exports = {
     const gateway = ping < 0 ? "N/A" : `${ping} ms`;
 
     const embed = new EmbedBuilder()
-      .setColor("#AFC1E2")
+      .setColor(COLOR)
       .setTitle(`${E.Ping} ${t(
         "حالة الاتصال",
         "Connection Status"

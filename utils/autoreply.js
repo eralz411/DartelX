@@ -12,9 +12,18 @@ const MAX_REPLIES = 50;
 function read() {
     if (!fs.existsSync(file)) return {};
 
-    return JSON.parse(
-        fs.readFileSync(file, "utf8")
-    );
+    try {
+        const value = JSON.parse(
+            fs.readFileSync(file, "utf8")
+        );
+
+        return value && typeof value === "object"
+            ? value
+            : {};
+    } catch (error) {
+        console.error("Unable to read auto-replies data:", error);
+        return {};
+    }
 }
 
 function save(data) {

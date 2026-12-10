@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder
@@ -30,7 +31,7 @@ module.exports = {
       .catch(() => null);
 
     if (!member)
-      return ctx.reply(t("❌ العضو غير موجود.", "❌ Member not found."));
+      return ctx.reply(t(icon(E.Cross, "العضو غير موجود."), icon(E.Cross, "Member not found.")));
 
     const user = member.user;
 
@@ -42,8 +43,8 @@ module.exports = {
       .join(" ");
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(t("معلومات العضو", "User Information"))
+      .setColor(COLOR)
+      .setTitle(icon(E.User, t("معلومات العضو", "User Information")))
       .setThumbnail(user.displayAvatarURL({ size: 512 }))
       .addFields(
         { name: t("المستخدم", "Username"), value: user.username, inline: true },
@@ -63,6 +64,7 @@ module.exports = {
           value: roles || t("لا توجد", "None")
         }
       )
+      .setFooter({ text: "DartelX • User Info" })
       .setTimestamp();
 
     return ctx.reply({ embeds: [embed] });

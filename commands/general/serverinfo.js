@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder
@@ -17,8 +18,8 @@ module.exports = {
     const guild = ctx.guild;
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(guild.name)
+      .setColor(COLOR)
+      .setTitle(icon(E.Info, guild.name))
       .addFields(
         { name: "ID", value: guild.id, inline: true },
         { name: t("المالك", "Owner"), value: `<@${guild.ownerId}>`, inline: true },
@@ -31,6 +32,7 @@ module.exports = {
           value: `<t:${Math.floor(guild.createdTimestamp / 1000)}:D>`
         }
       )
+      .setFooter({ text: "DartelX • Server Info" })
       .setTimestamp();
 
     const icon = guild.iconURL({ size: 512 });

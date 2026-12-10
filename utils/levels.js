@@ -1,57 +1,76 @@
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 const dir = process.env.DATA_DIR || path.join(__dirname, "../data");
 const file = path.join(dir, "levels.json");
 
 const MAX_LEVEL = 50;
+const XP_COOLDOWN_MS = 60000;
+const MIN_MESSAGE_LENGTH = 3;
 
 function required(level) {
     return 100 + 35 * level;
 }
 
-function read() {
+function load() {
     if (!fs.existsSync(file)) return {};
-    return JSON.parse(fs.readFileSync(file, "utf8"));
+
+    try {
+        const value = JSON.parse(fs.readFileSync(file, "utf8"));
+        return value && typeof value === "object" ? value : {};
+    } catch (error) {
+        console.error("Unable to read levels data:", error);
+        return {};
+    }
 }
 
-function save(data) {
+let database = load();
+
+function save() {
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(file + ".tmp", JSON.stringify(data, null, 2));
+    fs.writeFileSync(file + ".tmp", JSON.stringify(database, null, 2));
     fs.renameSync(file + ".tmp", file);
 }
 
 function getLevel(guildId, userId) {
-    const data = read();
-
-    return data[guildId]?.[userId] || {
+    return database[guildId]?.[userId] || {
         level: 0,
         xp: 0,
-        lastXP: 0
+        lastXP: 0,
+        lastMessageHash: null
     };
 }
 
-function addXP(guildId, userId) {
-    const data = read();
+function addXP(guildId, userId, content = "") {
+    const normalized = String(content).trim().toLowerCase();
 
-    data[guildId] ??= {};
-    data[guildId][userId] ??= {
+    if (normalized.length < MIN_MESSAGE_LENGTH) return null;
+
+    database[guildId] ??= {};
+    database[guildId][userId] ??= {
         level: 0,
         xp: 0,
-        lastXP: 0
+        lastXP: 0,
+        lastMessageHash: null
     };
 
-    const user = data[guildId][userId];
-    const oldLevel = user.level;
+    const user = database[guildId][userId];
+    const oldLevel = Number(user.level) || 0;
     const now = Date.now();
+    const hash = crypto.createHash("sha256")
+        .update(normalized)
+        .digest("hex");
 
-    if (user.level >= MAX_LEVEL) return null;
-    if (now - user.lastXP < 60000) return null;
+    if (oldLevel >= MAX_LEVEL) return null;
+    if (now - (Number(user.lastXP) || 0) < XP_COOLDOWN_MS) return null;
+    if (user.lastMessageHash === hash) return null;
 
     const amount = Math.floor(Math.random() * 11) + 5;
 
     user.lastXP = now;
-    user.xp += amount;
+    user.lastMessageHash = hash;
+    user.xp = Math.max(0, Number(user.xp) || 0) + amount;
 
     while (
         user.xp >= required(user.level) &&
@@ -62,10 +81,11 @@ function addXP(guildId, userId) {
     }
 
     if (user.level >= MAX_LEVEL) {
+        user.level = MAX_LEVEL;
         user.xp = required(MAX_LEVEL);
     }
 
-    save(data);
+    save();
 
     return {
         ...user,
@@ -78,5 +98,6 @@ module.exports = {
     getLevel,
     addXP,
     required,
-    MAX_LEVEL
+    MAX_LEVEL,
+    XP_COOLDOWN_MS
 };

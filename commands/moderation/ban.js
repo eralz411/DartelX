@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits
@@ -31,8 +32,8 @@ module.exports = {
       PermissionFlagsBits.BanMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا تملك صلاحية الحظر.",
-        "❌ You lack ban permissions."
+        icon(E.Cross, "لا تملك صلاحية الحظر."),
+        icon(E.Cross, "You lack ban permissions.")
       ));
     }
 
@@ -40,8 +41,8 @@ module.exports = {
       PermissionFlagsBits.BanMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا أملك صلاحية الحظر.",
-        "❌ I lack ban permissions."
+        icon(E.Cross, "لا أملك صلاحية الحظر."),
+        icon(E.Cross, "I lack ban permissions.")
       ));
     }
 
@@ -51,8 +52,8 @@ module.exports = {
 
     if (!id || !/^\d{17,20}$/.test(id)) {
       return ctx.reply(msg(
-        "❌ يرجى تحديد عضو.",
-        "❌ Please specify a member."
+        icon(E.Cross, "يرجى تحديد عضو."),
+        icon(E.Cross, "Please specify a member.")
       ));
     }
 
@@ -67,8 +68,8 @@ module.exports = {
 
     if (!target) {
       return ctx.reply(msg(
-        "❌ العضو غير موجود.",
-        "❌ Member not found."
+        icon(E.Cross, "العضو غير موجود."),
+        icon(E.Cross, "Member not found.")
       ));
     }
 
@@ -85,8 +86,8 @@ module.exports = {
       )
     ) {
       return ctx.reply(msg(
-        "❌ لا يمكنك حظر هذا العضو.",
-        "❌ You cannot ban this member."
+        icon(E.Cross, "لا يمكنك حظر هذا العضو."),
+        icon(E.Cross, "You cannot ban this member.")
       ));
     }
 
@@ -96,16 +97,16 @@ module.exports = {
       });
 
       return ctx.reply(msg(
-        `✅ تم حظر ${target.user.username} بنجاح.`,
-        `✅ Successfully banned ${target.user.username}.`
+        icon(E.Check, `تم حظر ${target.user.username} بنجاح.`),
+        icon(E.Check, `Successfully banned ${target.user.username}.`)
       ));
 
     } catch (error) {
       console.error(error);
 
       return ctx.reply(msg(
-        "❌ تعذر حظر العضو.",
-        "❌ Failed to ban the member."
+        icon(E.Cross, "تعذر حظر العضو."),
+        icon(E.Cross, "Failed to ban the member.")
       ));
     }
   }

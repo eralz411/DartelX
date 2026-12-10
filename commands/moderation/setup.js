@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
     SlashCommandBuilder,
     PermissionFlagsBits,
@@ -21,20 +22,18 @@ const {
 
 const { sendPanel } = require("../../systems/tickets");
 
-const COLOR = "#8B5CF6";
-
 const options = [
-    ["ticketPanel", "Ticket Panel", "لوحة التذاكر", "🎫"],
-    ["ticketCategory", "Ticket Category", "تصنيف التذاكر", "📁"],
-    ["supportRole", "Support Role", "رتبة الدعم", "🛡️"],
-    ["transcriptChannel", "Transcripts", "سجل التذاكر", "📄"],
-    ["welcomeChannel", "Welcome", "الترحيب", "👋"],
-    ["goodbyeChannel", "Goodbye", "المغادرة", "🚪"],
-    ["logChannel", "Logs", "السجلات", "📋"],
-    ["suggestChannel", "Suggestions", "الاقتراحات", "💡"],
-    ["levelingEnabled", "Leveling System", "نظام المستويات", "📈"],
-    ["levelingChannel", "Level Up Channel", "قناة التهنئة", "🏆"],
-    ["publishPanel", "Publish Ticket Panel", "نشر لوحة التذاكر", "📨"]
+    ["ticketPanel", "Ticket Panel", "لوحة التذاكر", icon(E.Ticket)],
+    ["ticketCategory", "Ticket Category", "تصنيف التذاكر", icon(E.Folder)],
+    ["supportRole", "Support Role", "رتبة الدعم", icon(E.ShieldCheck)],
+    ["transcriptChannel", "Transcripts", "سجل التذاكر", icon(E.Transcript)],
+    ["welcomeChannel", "Welcome", "الترحيب", icon(E.Welcome)],
+    ["goodbyeChannel", "Goodbye", "المغادرة", icon(E.Goodbye)],
+    ["logChannel", "Logs", "السجلات", icon(E.Logs)],
+    ["suggestChannel", "Suggestions", "الاقتراحات", icon(E.Suggestion)],
+    ["levelingEnabled", "Leveling System", "نظام المستويات", icon(E.Trophy)],
+    ["levelingChannel", "Level Up Channel", "قناة التهنئة", icon(E.Trophy)],
+    ["publishPanel", "Publish Ticket Panel", "نشر لوحة التذاكر", icon(E.Send)]
 ];
 
 function buildPanel(guild, user) {
@@ -49,10 +48,10 @@ function buildPanel(guild, user) {
             name: guild.client.user.username,
             iconURL: guild.client.user.displayAvatarURL()
         })
-        .setTitle(t(
+        .setTitle(icon(E.Settings, t(
             "إعدادات الخادم",
             "Server Configuration"
-        ))
+        )))
         .setDescription(
             options
                 .filter(x => x[0] !== "publishPanel")
@@ -63,8 +62,8 @@ function buildPanel(guild, user) {
 
                     if (key === "levelingEnabled") {
                         display = value === false
-                            ? t("🔴 معطل", "🔴 Disabled")
-                            : t("🟢 مفعل", "🟢 Enabled");
+                            ? t(icon(E.Cross, "معطل"), icon(E.Cross, "Disabled"))
+                            : t(icon(E.Check, "مفعل"), icon(E.Check, "Enabled"));
                     } else if (value) {
                         display = key === "supportRole"
                             ? `<@&${value}>`
@@ -152,8 +151,8 @@ module.exports = {
         )) {
             return ctx.reply(
                 ar
-                    ? "❌ هذا الأمر مخصص للإدارة."
-                    : "❌ Administrator only."
+                    ? icon(E.Cross, "هذا الأمر مخصص للإدارة.")
+                    : icon(E.Cross, "Administrator only.")
             );
         }
 
@@ -187,8 +186,8 @@ module.exports = {
             )
         ) {
             return say(t(
-                "❌ لا تملك الصلاحية.",
-                "❌ Access denied."
+                icon(E.Cross, "لا تملك الصلاحية."),
+                icon(E.Cross, "Access denied.")
             ));
         }
 
@@ -230,12 +229,12 @@ module.exports = {
                 return interaction.followUp({
                     content: result
                         ? t(
-                            "✅ تم نشر لوحة التذاكر.",
-                            "✅ Ticket panel published."
+                            icon(E.Check, "تم نشر لوحة التذاكر."),
+                            icon(E.Check, "Ticket panel published.")
                         )
                         : t(
-                            "❌ تحقق من إعدادات التذاكر والصلاحيات.",
-                            "❌ Check ticket settings and permissions."
+                            icon(E.Cross, "تحقق من إعدادات التذاكر والصلاحيات."),
+                            icon(E.Cross, "Check ticket settings and permissions.")
                         ),
                     flags: MessageFlags.Ephemeral
                 });
@@ -255,13 +254,13 @@ module.exports = {
                         {
                             label: t("تفعيل", "Enable"),
                             value: "enabled",
-                            emoji: "🟢",
+                            emoji: icon(E.Check),
                             default: enabled
                         },
                         {
                             label: t("تعطيل", "Disable"),
                             value: "disabled",
-                            emoji: "🔴",
+                            emoji: icon(E.Cross),
                             default: !enabled
                         }
                     );
@@ -328,8 +327,8 @@ module.exports = {
         if (action === "supportRole") {
             if (value === guild.id) {
                 return say(t(
-                    "❌ اختر رتبة دعم مخصصة.",
-                    "❌ Select a dedicated support role."
+                    icon(E.Cross, "اختر رتبة دعم مخصصة."),
+                    icon(E.Cross, "Select a dedicated support role.")
                 ));
             }
         } else {
@@ -337,8 +336,8 @@ module.exports = {
 
             if (!channel) {
                 return say(t(
-                    "❌ القناة غير موجودة.",
-                    "❌ Channel not found."
+                    icon(E.Cross, "القناة غير موجودة."),
+                    icon(E.Cross, "Channel not found.")
                 ));
             }
 
@@ -353,8 +352,8 @@ module.exports = {
                     PermissionFlagsBits.EmbedLinks
                 ])) {
                     return say(t(
-                        "❌ لا أملك الصلاحيات المطلوبة في هذه القناة.",
-                        "❌ I lack the required channel permissions."
+                        icon(E.Cross, "لا أملك الصلاحيات المطلوبة في هذه القناة."),
+                        icon(E.Cross, "I lack the required channel permissions.")
                     ));
                 }
 
@@ -363,8 +362,8 @@ module.exports = {
                     !permissions.has(PermissionFlagsBits.AttachFiles)
                 ) {
                     return say(t(
-                        "❌ أحتاج صلاحية إرفاق الملفات.",
-                        "❌ Attach Files permission is required."
+                        icon(E.Cross, "أحتاج صلاحية إرفاق الملفات."),
+                        icon(E.Cross, "Attach Files permission is required.")
                     ));
                 }
             }
@@ -373,8 +372,8 @@ module.exports = {
                 if (channel.permissionsFor(guild.roles.everyone)
                     ?.has(PermissionFlagsBits.ViewChannel)) {
                     return say(t(
-                        "❌ اختر قناة خاصة بالإدارة لحماية خصوصية الأعضاء.",
-                        "❌ Select a private staff channel to protect member privacy."
+                        icon(E.Cross, "اختر قناة خاصة بالإدارة لحماية خصوصية الأعضاء."),
+                        icon(E.Cross, "Select a private staff channel to protect member privacy.")
                     ));
                 }
             }

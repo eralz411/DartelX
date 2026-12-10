@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
     SlashCommandBuilder,
     EmbedBuilder
@@ -57,12 +58,12 @@ module.exports = {
             "░".repeat(10 - filled);
 
         const embed = new EmbedBuilder()
-            .setColor("#8B5CF6")
+            .setColor(COLOR)
             .setAuthor({
                 name: user.username,
                 iconURL: user.displayAvatarURL()
             })
-            .setTitle(ar ? "المستوى والخبرة" : "Level Progress")
+            .setTitle(icon(E.Rank, ar ? "المستوى والخبرة" : "Level Progress"))
             .setThumbnail(user.displayAvatarURL())
             .addFields(
                 {

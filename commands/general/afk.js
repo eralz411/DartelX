@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder
 } = require("discord.js");
@@ -27,8 +28,8 @@ module.exports = {
       afk.delete(key);
 
       return ctx.reply(t(
-        `👋 أهلًا بعودتك! كنت غائبًا منذ <t:${data.time}:R>.`,
-        `👋 Welcome back! You went AFK <t:${data.time}:R>.`
+        icon(E.Welcome, `أهلًا بعودتك! كنت غائبًا منذ <t:${data.time}:R>.`),
+        icon(E.Welcome, `Welcome back! You went AFK <t:${data.time}:R>.`)
       ));
     }
 
@@ -44,8 +45,8 @@ module.exports = {
     });
 
     return ctx.reply(t(
-      `💤 تم تفعيل وضع الغياب.\nالسبب: ${reason}`,
-      `💤 AFK enabled.\nReason: ${reason}`
+      icon(E.AFK, `تم تفعيل وضع الغياب.\nالسبب: ${reason}`),
+      icon(E.AFK, `AFK enabled.\nReason: ${reason}`)
     ));
   },
 
@@ -65,8 +66,8 @@ module.exports = {
       if (!data) continue;
 
       notices.push(ar
-        ? `💤 ${user.username} غائب منذ <t:${data.time}:R>.\nالسبب: ${data.reason}`
-        : `💤 ${user.username} is AFK since <t:${data.time}:R>.\nReason: ${data.reason}`
+        ? icon(E.AFK, `${user.username} غائب منذ <t:${data.time}:R>.\nالسبب: ${data.reason}`)
+        : icon(E.AFK, `${user.username} is AFK since <t:${data.time}:R>.\nReason: ${data.reason}`)
       );
 
       if (notices.length >= 5) break;

@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -36,7 +37,7 @@ module.exports = {
     if (!ctx.member.permissions.has(
       PermissionFlagsBits.ModerateMembers
     ))
-      return ctx.reply(t("❌ لا تملك الصلاحية.", "❌ Missing permission."));
+      return ctx.reply(t(icon(E.Cross, "لا تملك الصلاحية."), icon(E.Cross, "Missing permission.")));
 
     const id = ctx.type === "slash"
       ? ctx.interaction.options.getUser("user").id
@@ -49,7 +50,7 @@ module.exports = {
     )?.trim().slice(0, 300) || t("دون سبب", "No reason");
 
     if (!id || !/^\d{17,20}$/.test(id))
-      return ctx.reply(t("❌ حدد عضوًا.", "❌ Specify a member."));
+      return ctx.reply(t(icon(E.Cross, "حدد عضوًا."), icon(E.Cross, "Specify a member.")));
 
     if (ctx.type === "slash")
       await ctx.interaction.deferReply({
@@ -60,7 +61,7 @@ module.exports = {
       .catch(() => null);
 
     if (!target)
-      return ctx.reply(t("❌ العضو غير موجود.", "❌ Member not found."));
+      return ctx.reply(t(icon(E.Cross, "العضو غير موجود."), icon(E.Cross, "Member not found.")));
 
     if (
       target.user.bot ||
@@ -73,7 +74,7 @@ module.exports = {
         ) >= 0
       )
     )
-      return ctx.reply(t("❌ لا يمكنك تحذير هذا العضو.", "❌ Cannot warn this member."));
+      return ctx.reply(t(icon(E.Cross, "لا يمكنك تحذير هذا العضو."), icon(E.Cross, "Cannot warn this member.")));
 
     const count = addWarning(
       ctx.guild.id,
@@ -83,8 +84,8 @@ module.exports = {
     );
 
     return ctx.reply(t(
-      `⚠️ تم تحذير ${target.user.username}.\nالسبب: ${reason}\nالتحذيرات: ${count}`,
-      `⚠️ Warned ${target.user.username}.\nReason: ${reason}\nWarnings: ${count}`
+      icon(E.Warning, `تم تحذير ${target.user.username}.\nالسبب: ${reason}\nالتحذيرات: ${count}`),
+      icon(E.Warning, `Warned ${target.user.username}.\nReason: ${reason}\nWarnings: ${count}`)
     ));
   }
 };

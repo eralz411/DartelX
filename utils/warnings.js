@@ -7,9 +7,19 @@ const directory = process.env.DATA_DIR ||
 
 const file = path.join(directory, "warnings.json");
 
-let database = fs.existsSync(file)
-  ? JSON.parse(fs.readFileSync(file, "utf8"))
-  : {};
+function load() {
+  if (!fs.existsSync(file)) return {};
+
+  try {
+    const value = JSON.parse(fs.readFileSync(file, "utf8"));
+    return value && typeof value === "object" ? value : {};
+  } catch (error) {
+    console.error("Unable to read warnings data:", error);
+    return {};
+  }
+}
+
+let database = load();
 
 function save() {
   fs.mkdirSync(directory, { recursive: true });

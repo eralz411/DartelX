@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -32,8 +33,8 @@ module.exports = {
       PermissionFlagsBits.ModerateMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا تملك الصلاحية المطلوبة.",
-        "❌ You lack the required permission."
+        icon(E.Cross, "لا تملك الصلاحية المطلوبة."),
+        icon(E.Cross, "You lack the required permission.")
       ));
     }
 
@@ -41,8 +42,8 @@ module.exports = {
       PermissionFlagsBits.ModerateMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا أملك الصلاحية المطلوبة.",
-        "❌ I lack the required permission."
+        icon(E.Cross, "لا أملك الصلاحية المطلوبة."),
+        icon(E.Cross, "I lack the required permission.")
       ));
     }
 
@@ -52,8 +53,8 @@ module.exports = {
 
     if (!id || !/^\d{17,20}$/.test(id)) {
       return ctx.reply(msg(
-        "❌ يرجى تحديد عضو.",
-        "❌ Please specify a member."
+        icon(E.Cross, "يرجى تحديد عضو."),
+        icon(E.Cross, "Please specify a member.")
       ));
     }
 
@@ -68,8 +69,8 @@ module.exports = {
 
     if (!target) {
       return ctx.reply(msg(
-        "❌ العضو غير موجود.",
-        "❌ Member not found."
+        icon(E.Cross, "العضو غير موجود."),
+        icon(E.Cross, "Member not found.")
       ));
     }
 
@@ -83,15 +84,15 @@ module.exports = {
       )
     ) {
       return ctx.reply(msg(
-        "❌ لا يمكنك تعديل حالة هذا العضو.",
-        "❌ You cannot moderate this member."
+        icon(E.Cross, "لا يمكنك تعديل حالة هذا العضو."),
+        icon(E.Cross, "You cannot moderate this member.")
       ));
     }
 
     if (!target.isCommunicationDisabled()) {
       return ctx.reply(msg(
-        "❌ هذا العضو غير مسكت.",
-        "❌ This member is not timed out."
+        icon(E.Cross, "هذا العضو غير مسكت."),
+        icon(E.Cross, "This member is not timed out.")
       ));
     }
 
@@ -102,16 +103,16 @@ module.exports = {
       );
 
       return ctx.reply(msg(
-        `✅ تم إلغاء إسكات ${target.user.username}.`,
-        `✅ Removed timeout from ${target.user.username}.`
+        icon(E.Check, `تم إلغاء إسكات ${target.user.username}.`),
+        icon(E.Check, `Removed timeout from ${target.user.username}.`)
       ));
 
     } catch (error) {
       console.error(error);
 
       return ctx.reply(msg(
-        "❌ تعذر إلغاء الإسكات.",
-        "❌ Failed to remove timeout."
+        icon(E.Cross, "تعذر إلغاء الإسكات."),
+        icon(E.Cross, "Failed to remove timeout.")
       ));
     }
   }

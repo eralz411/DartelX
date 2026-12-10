@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder,
@@ -38,8 +39,8 @@ module.exports = {
 
     if (!channel?.isTextBased())
       return ctx.reply(t(
-        "❌ لم يتم إعداد روم الاقتراحات.",
-        "❌ Suggestions channel is not configured."
+        icon(E.Cross, "لم يتم إعداد روم الاقتراحات."),
+        icon(E.Cross, "Suggestions channel is not configured.")
       ));
 
     const suggestion = (
@@ -50,18 +51,19 @@ module.exports = {
 
     if (!suggestion || suggestion.length > 1000)
       return ctx.reply(t(
-        "❌ أدخل اقتراحًا صالحًا.",
-        "❌ Enter a valid suggestion."
+        icon(E.Cross, "أدخل اقتراحًا صالحًا."),
+        icon(E.Cross, "Enter a valid suggestion.")
       ));
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(t("اقتراح جديد", "New Suggestion"))
+      .setColor(COLOR)
+      .setTitle(icon(E.Suggestion, t("اقتراح جديد", "New Suggestion")))
       .setDescription(suggestion)
       .setAuthor({
         name: ctx.user.username,
         iconURL: ctx.user.displayAvatarURL()
       })
+      .setFooter({ text: "DartelX • Suggestions" })
       .setTimestamp();
 
     const row = new ActionRowBuilder()
@@ -96,8 +98,8 @@ module.exports = {
     if (interaction.user.id !== owner)
       return interaction.reply({
         content: t(
-          "❌ هذا ليس اقتراحك.",
-          "❌ This is not your suggestion."
+          icon(E.Cross, "هذا ليس اقتراحك."),
+          icon(E.Cross, "This is not your suggestion.")
         ),
         flags: MessageFlags.Ephemeral
       });
@@ -106,7 +108,7 @@ module.exports = {
 
     if (publishing.has(id))
       return interaction.reply({
-        content: t("⏳ انتظر.", "⏳ Please wait."),
+        content: t(icon(E.Refresh, "انتظر."), icon(E.Refresh, "Please wait.")),
         flags: MessageFlags.Ephemeral
       });
 
@@ -128,8 +130,8 @@ module.exports = {
     if (!channel?.isTextBased())
       return interaction.reply({
         content: t(
-          "❌ روم الاقتراحات غير متاح.",
-          "❌ Suggestions channel unavailable."
+          icon(E.Cross, "روم الاقتراحات غير متاح."),
+          icon(E.Cross, "Suggestions channel unavailable.")
         ),
         flags: MessageFlags.Ephemeral
       });
@@ -144,7 +146,7 @@ module.exports = {
       });
 
       await interaction.editReply({
-        content: t("✅ تم نشر اقتراحك.", "✅ Suggestion published."),
+        content: t(icon(E.Check, "تم نشر اقتراحك."), icon(E.Check, "Suggestion published.")),
         embeds: [],
         components: []
       });

@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
     SlashCommandBuilder,
     EmbedBuilder,
@@ -7,8 +8,6 @@ const {
 } = require("discord.js");
 
 const { getLanguage } = require("../../utils/language");
-
-const COLOR = "#8B5CF6";
 
 const moderation = [
     "ban",
@@ -37,21 +36,7 @@ const systems = [
     "afk"
 ];
 
-const music = [
-    ["play", "تشغيل مقطع صوتي", "Play audio"],
-    ["pause", "إيقاف مؤقت", "Pause playback"],
-    ["resume", "استئناف التشغيل", "Resume playback"],
-    ["skip", "تخطي المقطع", "Skip track"],
-    ["stop", "إيقاف التشغيل", "Stop playback"],
-    ["queue", "قائمة الانتظار", "View queue"],
-    ["loop", "تكرار المقطع", "Loop track"],
-    ["volume", "مستوى الصوت", "Adjust volume"],
-    ["nowplaying", "المقطع الحالي", "Current track"],
-    ["shuffle", "خلط القائمة", "Shuffle queue"]
-];
-
 function categoryOf(name) {
-    if (name === "music") return "music";
     if (moderation.includes(name)) return "moderation";
     if (systems.includes(name)) return "systems";
     return "general";
@@ -63,8 +48,7 @@ function build(client, owner, ar, category = "home") {
     const names = {
         general: ar ? "الأوامر العامة" : "General Commands",
         moderation: ar ? "أوامر الإدارة" : "Moderation Commands",
-        systems: ar ? "الأنظمة" : "Systems",
-        music: ar ? "الموسيقى" : "Music Commands"
+        systems: ar ? "الأنظمة" : "Systems"
     };
 
     const embed = new EmbedBuilder()
@@ -79,11 +63,10 @@ function build(client, owner, ar, category = "home") {
         });
 
     if (category === "home") {
-        const total = commands.length +
-            (client.commands.has("music") ? music.length - 1 : 0);
+        const total = commands.length;
 
         embed
-            .setTitle(ar ? "مركز المساعدة" : "Help Center")
+            .setTitle(icon(E.Menu, ar ? "مركز المساعدة" : "Help Center"))
             .setDescription(
                 ar
                     ? "اختر إحدى الفئات أدناه لاستعراض الأوامر."
@@ -112,9 +95,6 @@ function build(client, owner, ar, category = "home") {
                 c => categoryOf(c.data.name) === key
             ).length;
 
-            if (key === "music" && count > 0) {
-                count = music.length;
-            }
 
             embed.addFields({
                 name: names[key],
@@ -124,29 +104,13 @@ function build(client, owner, ar, category = "home") {
                 inline: true
             });
         }
-    } else if (category === "music") {
-        embed.setTitle(names.music);
-
-        if (!client.commands.has("music")) {
-            embed.setDescription(
-                ar
-                    ? "نظام الموسيقى غير متاح حاليًا."
-                    : "Music is currently unavailable."
-            );
-        } else {
-            embed.setDescription(
-                music.map(([name, arabic, english]) =>
-                    `**\`!music ${name}\` • \`/music ${name}\`**\n${ar ? arabic : english}`
-                ).join("\n\n")
-            );
-        }
     } else {
         const list = commands.filter(
             c => categoryOf(c.data.name) === category
         );
 
         embed
-            .setTitle(names[category])
+            .setTitle(icon(E.Menu, names[category]))
             .setDescription(
                 list.length
                     ? list.map(c =>
@@ -211,32 +175,26 @@ function build(client, owner, ar, category = "home") {
             {
                 label: ar ? "الرئيسية" : "Home",
                 value: "home",
-                emoji: "🏠",
+                emoji: icon(E.Home),
                 default: category === "home"
             },
             {
                 label: names.general,
                 value: "general",
-                emoji: "📋",
+                emoji: icon(E.Logs),
                 default: category === "general"
             },
             {
                 label: names.moderation,
                 value: "moderation",
-                emoji: "🛡️",
+                emoji: icon(E.ShieldCheck),
                 default: category === "moderation"
             },
             {
                 label: names.systems,
                 value: "systems",
-                emoji: "⚙️",
+                emoji: icon(E.Settings),
                 default: category === "systems"
-            },
-            {
-                label: names.music,
-                value: "music",
-                emoji: "🎵",
-                default: category === "music"
             }
         );
 

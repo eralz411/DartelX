@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
 
   SlashCommandBuilder,
@@ -56,9 +57,9 @@ module.exports = {
 
       return ctx.reply(msg(
 
-        "❌ لا تملك الصلاحية المطلوبة.",
+        icon(E.Cross, "لا تملك الصلاحية المطلوبة."),
 
-        "❌ You lack ban permissions."
+        icon(E.Cross, "You lack ban permissions.")
 
       ));
 
@@ -72,9 +73,9 @@ module.exports = {
 
       return ctx.reply(msg(
 
-        "❌ لا أملك الصلاحية المطلوبة.",
+        icon(E.Cross, "لا أملك الصلاحية المطلوبة."),
 
-        "❌ I lack ban permissions."
+        icon(E.Cross, "I lack ban permissions.")
 
       ));
 
@@ -90,9 +91,9 @@ module.exports = {
 
       return ctx.reply(msg(
 
-        "❌ يرجى إدخال معرف مستخدم صالح.",
+        icon(E.Cross, "يرجى إدخال معرف مستخدم صالح."),
 
-        "❌ Please enter a valid user ID."
+        icon(E.Cross, "Please enter a valid user ID.")
 
       ));
 
@@ -122,9 +123,9 @@ module.exports = {
 
       return ctx.reply(msg(
 
-        `✅ تم إلغاء حظر ${ban.user.username}.`,
+        icon(E.Check, `تم إلغاء حظر ${ban.user.username}.`),
 
-        `✅ Successfully unbanned ${ban.user.username}.`
+        icon(E.Check, `Successfully unbanned ${ban.user.username}.`)
 
       ));
 
@@ -134,9 +135,9 @@ module.exports = {
 
         return ctx.reply(msg(
 
-          "❌ هذا المستخدم غير محظور.",
+          icon(E.Cross, "هذا المستخدم غير محظور."),
 
-          "❌ This user is not banned."
+          icon(E.Cross, "This user is not banned.")
 
         ));
 
@@ -146,9 +147,9 @@ module.exports = {
 
       return ctx.reply(msg(
 
-        "❌ تعذر إلغاء الحظر.",
+        icon(E.Cross, "تعذر إلغاء الحظر."),
 
-        "❌ Failed to unban the user."
+        icon(E.Cross, "Failed to unban the user.")
 
       ));
 

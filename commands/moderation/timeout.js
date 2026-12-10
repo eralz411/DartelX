@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -38,8 +39,8 @@ module.exports = {
       PermissionFlagsBits.ModerateMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا تملك الصلاحية المطلوبة.",
-        "❌ You lack timeout permissions."
+        icon(E.Cross, "لا تملك الصلاحية المطلوبة."),
+        icon(E.Cross, "You lack timeout permissions.")
       ));
     }
 
@@ -47,8 +48,8 @@ module.exports = {
       PermissionFlagsBits.ModerateMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا أملك الصلاحية المطلوبة.",
-        "❌ I lack timeout permissions."
+        icon(E.Cross, "لا أملك الصلاحية المطلوبة."),
+        icon(E.Cross, "I lack timeout permissions.")
       ));
     }
 
@@ -62,8 +63,8 @@ module.exports = {
 
     if (!id || !/^\d{17,20}$/.test(id)) {
       return ctx.reply(msg(
-        "❌ يرجى تحديد عضو.",
-        "❌ Please specify a member."
+        icon(E.Cross, "يرجى تحديد عضو."),
+        icon(E.Cross, "Please specify a member.")
       ));
     }
 
@@ -71,8 +72,8 @@ module.exports = {
 
     if (!match) {
       return ctx.reply(msg(
-        "❌ مدة غير صالحة. مثال: 10m",
-        "❌ Invalid duration. Example: 10m"
+        icon(E.Cross, "مدة غير صالحة. مثال: 10m"),
+        icon(E.Cross, "Invalid duration. Example: 10m")
       ));
     }
 
@@ -92,8 +93,8 @@ module.exports = {
       ms > 2419200000
     ) {
       return ctx.reply(msg(
-        "❌ المدة المسموحة من ثانية إلى 28 يومًا.",
-        "❌ Duration must be between 1 second and 28 days."
+        icon(E.Cross, "المدة المسموحة من ثانية إلى 28 يومًا."),
+        icon(E.Cross, "Duration must be between 1 second and 28 days.")
       ));
     }
 
@@ -108,8 +109,8 @@ module.exports = {
 
     if (!target) {
       return ctx.reply(msg(
-        "❌ العضو غير موجود.",
-        "❌ Member not found."
+        icon(E.Cross, "العضو غير موجود."),
+        icon(E.Cross, "Member not found.")
       ));
     }
 
@@ -126,8 +127,8 @@ module.exports = {
       )
     ) {
       return ctx.reply(msg(
-        "❌ لا يمكنك إسكات هذا العضو.",
-        "❌ You cannot timeout this member."
+        icon(E.Cross, "لا يمكنك إسكات هذا العضو."),
+        icon(E.Cross, "You cannot timeout this member.")
       ));
     }
 
@@ -138,16 +139,16 @@ module.exports = {
       );
 
       return ctx.reply(msg(
-        `✅ تم إسكات ${target.user.username} لمدة ${duration}.`,
-        `✅ Timed out ${target.user.username} for ${duration}.`
+        icon(E.Check, `تم إسكات ${target.user.username} لمدة ${duration}.`),
+        icon(E.Check, `Timed out ${target.user.username} for ${duration}.`)
       ));
 
     } catch (error) {
       console.error(error);
 
       return ctx.reply(msg(
-        "❌ تعذر إسكات العضو.",
-        "❌ Failed to timeout the member."
+        icon(E.Cross, "تعذر إسكات العضو."),
+        icon(E.Cross, "Failed to timeout the member.")
       ));
     }
   }

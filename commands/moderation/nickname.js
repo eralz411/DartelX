@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -34,10 +35,10 @@ module.exports = {
     const permission = PermissionFlagsBits.ManageNicknames;
 
     if (!ctx.member.permissions.has(permission))
-      return ctx.reply(t("❌ لا تملك الصلاحية.", "❌ Missing permission."));
+      return ctx.reply(t(icon(E.Cross, "لا تملك الصلاحية."), icon(E.Cross, "Missing permission.")));
 
     if (!ctx.guild.members.me.permissions.has(permission))
-      return ctx.reply(t("❌ لا أملك الصلاحية.", "❌ Bot lacks permission."));
+      return ctx.reply(t(icon(E.Cross, "لا أملك الصلاحية."), icon(E.Cross, "Bot lacks permission.")));
 
     const id = ctx.type === "slash"
       ? ctx.interaction.options.getUser("user").id
@@ -50,7 +51,7 @@ module.exports = {
     )?.trim();
 
     if (!id || !/^\d{17,20}$/.test(id) || !name || name.length > 32)
-      return ctx.reply(t("❌ بيانات غير صالحة.", "❌ Invalid input."));
+      return ctx.reply(t(icon(E.Cross, "بيانات غير صالحة."), icon(E.Cross, "Invalid input.")));
 
     if (ctx.type === "slash")
       await ctx.interaction.deferReply({
@@ -61,7 +62,7 @@ module.exports = {
       .catch(() => null);
 
     if (!target)
-      return ctx.reply(t("❌ العضو غير موجود.", "❌ Member not found."));
+      return ctx.reply(t(icon(E.Cross, "العضو غير موجود."), icon(E.Cross, "Member not found.")));
 
     if (
       !target.manageable ||
@@ -72,15 +73,15 @@ module.exports = {
         ) >= 0
       )
     )
-      return ctx.reply(t("❌ لا يمكنك تعديل هذا العضو.", "❌ Cannot manage this member."));
+      return ctx.reply(t(icon(E.Cross, "لا يمكنك تعديل هذا العضو."), icon(E.Cross, "Cannot manage this member.")));
 
     await target.setNickname(
       name.toLowerCase() === "reset" ? null : name
     );
 
     return ctx.reply(t(
-      "✅ تم تحديث لقب العضو.",
-      "✅ Nickname updated."
+      icon(E.Check, "تم تحديث لقب العضو."),
+      icon(E.Check, "Nickname updated.")
     ));
   }
 };

@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -42,10 +43,10 @@ module.exports = {
     const permission = PermissionFlagsBits.ManageRoles;
 
     if (!ctx.member.permissions.has(permission))
-      return ctx.reply(t("❌ لا تملك الصلاحية.", "❌ Missing permission."));
+      return ctx.reply(t(icon(E.Cross, "لا تملك الصلاحية."), icon(E.Cross, "Missing permission.")));
 
     if (!ctx.guild.members.me.permissions.has(permission))
-      return ctx.reply(t("❌ لا أملك الصلاحية.", "❌ Bot lacks permission."));
+      return ctx.reply(t(icon(E.Cross, "لا أملك الصلاحية."), icon(E.Cross, "Bot lacks permission.")));
 
     const slash = ctx.type === "slash";
 
@@ -81,7 +82,7 @@ module.exports = {
       .catch(() => null);
 
     if (!target || !role)
-      return ctx.reply(t("❌ العضو أو الرتبة غير موجودة.", "❌ Member or role not found."));
+      return ctx.reply(t(icon(E.Cross, "العضو أو الرتبة غير موجودة."), icon(E.Cross, "Member or role not found.")));
 
     const owner = ctx.user.id === ctx.guild.ownerId;
 
@@ -102,7 +103,7 @@ module.exports = {
         )
       )
     )
-      return ctx.reply(t("❌ لا يمكنك تعديل هذه الرتبة.", "❌ Cannot manage this role."));
+      return ctx.reply(t(icon(E.Cross, "لا يمكنك تعديل هذه الرتبة."), icon(E.Cross, "Cannot manage this role.")));
 
     if (action === "add") {
       await target.roles.add(role);
@@ -111,8 +112,8 @@ module.exports = {
     }
 
     return ctx.reply(t(
-      `✅ تم تحديث رتبة ${target.user.username}.`,
-      `✅ Updated roles for ${target.user.username}.`
+      icon(E.Check, `تم تحديث رتبة ${target.user.username}.`),
+      icon(E.Check, `Updated roles for ${target.user.username}.`)
     ));
   }
 };

@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -30,21 +31,21 @@ module.exports = {
     if (!ctx.member.permissions.has(
       PermissionFlagsBits.ModerateMembers
     ))
-      return ctx.reply(t("❌ لا تملك الصلاحية.", "❌ Missing permission."));
+      return ctx.reply(t(icon(E.Cross, "لا تملك الصلاحية."), icon(E.Cross, "Missing permission.")));
 
     const id = ctx.type === "slash"
       ? ctx.interaction.options.getUser("user").id
       : ctx.args[0]?.replace(/[<@!>]/g, "");
 
     if (!id || !/^\d{17,20}$/.test(id))
-      return ctx.reply(t("❌ حدد عضوًا.", "❌ Specify a member."));
+      return ctx.reply(t(icon(E.Cross, "حدد عضوًا."), icon(E.Cross, "Specify a member.")));
 
     const warnings = getWarnings(ctx.guild.id, id);
 
     if (!warnings.length)
       return ctx.reply(t(
-        "✅ لا توجد تحذيرات.",
-        "✅ No warnings found."
+        icon(E.Check, "لا توجد تحذيرات."),
+        icon(E.Check, "No warnings found.")
       ));
 
     const recent = warnings.slice(-10).reverse();
@@ -55,8 +56,8 @@ module.exports = {
     ).join("\n\n");
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(t("سجل التحذيرات", "Warning History"))
+      .setColor(COLOR)
+      .setTitle(icon(E.Warning, t("سجل التحذيرات", "Warning History")))
       .setDescription(description)
       .setFooter({
         text: t(

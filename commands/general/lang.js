@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder,
@@ -44,9 +45,10 @@ module.exports = {
     const scope = server ? "server" : "personal";
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(t(ctx, "language_title"))
-      .setDescription(t(ctx, "language_description"));
+      .setColor(COLOR)
+      .setTitle(icon(E.Language, t(ctx, "language_title")))
+      .setDescription(t(ctx, "language_description"))
+      .setFooter({ text: "DartelX • Language" });
 
     const menu = new StringSelectMenuBuilder()
       .setCustomId(`lang:${ctx.user.id}:${scope}`)
@@ -118,12 +120,13 @@ module.exports = {
     return interaction.update({
       embeds: [
         new EmbedBuilder()
-          .setColor("#A46A4E")
+          .setColor(COLOR)
           .setDescription(
             selected === "ar"
-              ? "✅ تم اختيار اللغة العربية."
-              : "✅ English selected successfully."
+              ? icon(E.Check, "تم اختيار اللغة العربية.")
+              : icon(E.Check, "English selected successfully.")
           )
+          .setFooter({ text: "DartelX • Language" })
       ],
       components: []
     });

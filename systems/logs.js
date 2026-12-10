@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../utils/ui");
 const {
   EmbedBuilder,
   Events,
@@ -22,9 +23,10 @@ async function send(guild, arTitle, enTitle, description) {
   }) === "ar";
 
   const embed = new EmbedBuilder()
-    .setColor("#A46A4E")
-    .setTitle(ar ? arTitle : enTitle)
+    .setColor(COLOR)
+    .setTitle(icon(E.Logs, ar ? arTitle : enTitle))
     .setDescription(description.slice(0, 4000))
+    .setFooter({ text: "DartelX • Audit Log" })
     .setTimestamp();
 
   await channel.send({

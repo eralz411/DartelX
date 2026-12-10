@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -32,8 +33,8 @@ module.exports = {
       PermissionFlagsBits.KickMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا تملك صلاحية الطرد.",
-        "❌ You lack kick permissions."
+        icon(E.Cross, "لا تملك صلاحية الطرد."),
+        icon(E.Cross, "You lack kick permissions.")
       ));
     }
 
@@ -41,8 +42,8 @@ module.exports = {
       PermissionFlagsBits.KickMembers
     )) {
       return ctx.reply(msg(
-        "❌ لا أملك صلاحية الطرد.",
-        "❌ I lack kick permissions."
+        icon(E.Cross, "لا أملك صلاحية الطرد."),
+        icon(E.Cross, "I lack kick permissions.")
       ));
     }
 
@@ -52,8 +53,8 @@ module.exports = {
 
     if (!id || !/^\d{17,20}$/.test(id)) {
       return ctx.reply(msg(
-        "❌ يرجى تحديد عضو.",
-        "❌ Please specify a member."
+        icon(E.Cross, "يرجى تحديد عضو."),
+        icon(E.Cross, "Please specify a member.")
       ));
     }
 
@@ -68,8 +69,8 @@ module.exports = {
 
     if (!target) {
       return ctx.reply(msg(
-        "❌ العضو غير موجود.",
-        "❌ Member not found."
+        icon(E.Cross, "العضو غير موجود."),
+        icon(E.Cross, "Member not found.")
       ));
     }
 
@@ -86,8 +87,8 @@ module.exports = {
       )
     ) {
       return ctx.reply(msg(
-        "❌ لا يمكنك طرد هذا العضو.",
-        "❌ You cannot kick this member."
+        icon(E.Cross, "لا يمكنك طرد هذا العضو."),
+        icon(E.Cross, "You cannot kick this member.")
       ));
     }
 
@@ -97,16 +98,16 @@ module.exports = {
       );
 
       return ctx.reply(msg(
-        `✅ تم طرد ${target.user.username} بنجاح.`,
-        `✅ Successfully kicked ${target.user.username}.`
+        icon(E.Check, `تم طرد ${target.user.username} بنجاح.`),
+        icon(E.Check, `Successfully kicked ${target.user.username}.`)
       ));
 
     } catch (error) {
       console.error(error);
 
       return ctx.reply(msg(
-        "❌ تعذر طرد العضو.",
-        "❌ Failed to kick the member."
+        icon(E.Cross, "تعذر طرد العضو."),
+        icon(E.Cross, "Failed to kick the member.")
       ));
     }
   }

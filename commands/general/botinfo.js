@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder,
@@ -22,8 +23,8 @@ module.exports = {
     );
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(client.user.username)
+      .setColor(COLOR)
+      .setTitle(icon(E.Bot, client.user.username))
       .setThumbnail(client.user.displayAvatarURL())
       .addFields(
         {
@@ -56,6 +57,7 @@ module.exports = {
           value: `<t:${started}:R>`
         }
       )
+      .setFooter({ text: "DartelX • Bot Info" })
       .setTimestamp();
 
     return ctx.reply({ embeds: [embed] });

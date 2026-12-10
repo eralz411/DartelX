@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("./utils/ui");
 const {
   Client,
   GatewayIntentBits,
@@ -54,7 +55,14 @@ function loadCommands(directory) {
 
     if (!file.name.endsWith(".js")) continue;
 
-    const command = require(location);
+    let command;
+
+    try {
+      command = require(location);
+    } catch (error) {
+      console.error(`Unable to load command: ${location}`, error);
+      continue;
+    }
 
     if (!command.data || !command.execute) {
       console.warn(`Invalid command: ${location}`);
@@ -132,7 +140,7 @@ client.on(Events.MessageCreate, async message => {
     console.error(error);
 
     await message.reply(
-      "❌ Unable to execute this command."
+      icon(E.Cross, "Unable to execute this command.")
     ).catch(console.error);
   }
 });
@@ -213,7 +221,7 @@ client.on(
       console.error(error);
 
       const payload = {
-        content: "❌ Unable to complete this action.",
+        content: icon(E.Cross, "Unable to complete this action."),
         flags: MessageFlags.Ephemeral
       };
 
@@ -246,4 +254,21 @@ logs.register(client);
 
 client.on(Events.Error, console.error);
 
-client.login(process.env.DISCORD_TOKEN);
+process.on("unhandledRejection", error => {
+  console.error("Unhandled promise rejection:", error);
+});
+
+process.on("uncaughtException", error => {
+  console.error("Uncaught exception:", error);
+});
+
+if (!process.env.DISCORD_TOKEN) {
+  console.error("DISCORD_TOKEN is not configured.");
+  process.exitCode = 1;
+} else {
+  client.login(process.env.DISCORD_TOKEN)
+    .catch(error => {
+      console.error("Discord login failed:", error);
+      process.exitCode = 1;
+    });
+}

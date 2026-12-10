@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../utils/ui");
 const { EmbedBuilder } = require("discord.js");
 const { getSettings } = require("../utils/settings");
 const { getLanguage } = require("../utils/language");
@@ -18,8 +19,8 @@ module.exports = async function goodbye(member) {
   }) === "ar";
 
   const embed = new EmbedBuilder()
-    .setColor("#A46A4E")
-    .setTitle(ar ? "إلى اللقاء!" : "Goodbye!")
+    .setColor(COLOR)
+    .setTitle(icon(E.Goodbye, ar ? "إلى اللقاء!" : "Goodbye!"))
     .setDescription(ar
       ? `غادر **${member.user.username}** الخادم.`
       : `**${member.user.username}** has left the server.`)

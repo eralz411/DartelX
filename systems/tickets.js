@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../utils/ui");
 const {
   ChannelType,
   PermissionFlagsBits,
@@ -39,18 +40,19 @@ async function sendPanel(guild) {
   }) === "ar";
 
   const embed = new EmbedBuilder()
-    .setColor("#A46A4E")
-    .setTitle(ar ? "مركز الدعم" : "Support Center")
+    .setColor(COLOR)
+    .setTitle(icon(E.Ticket, ar ? "مركز الدعم" : "Support Center"))
     .setDescription(ar
       ? "اضغط الزر أدناه لإنشاء تذكرة دعم."
-      : "Click the button below to create a support ticket.");
+      : "Click the button below to create a support ticket.")
+    .setFooter({ text: "DartelX • Ticket System" });
 
   const row = new ActionRowBuilder()
     .addComponents(
       new ButtonBuilder()
         .setCustomId("ticket:open")
         .setLabel(ar ? "فتح تذكرة" : "Open Ticket")
-        .setEmoji("🎫")
+        .setEmoji(icon(E.Ticket))
         .setStyle(ButtonStyle.Secondary)
     );
 
@@ -95,8 +97,8 @@ async function handle(interaction) {
 
     if (busy.has(key))
       return reply(t(
-        "⏳ يتم إنشاء تذكرتك.",
-        "⏳ Creating your ticket."
+        icon(E.Refresh, "يتم إنشاء تذكرتك."),
+        icon(E.Refresh, "Creating your ticket.")
       ));
 
     busy.add(key);
@@ -112,7 +114,7 @@ async function handle(interaction) {
 
       if (existing)
         return interaction.editReply(
-          t("❌ لديك تذكرة بالفعل.", "❌ You already have a ticket.") +
+          t(icon(E.Cross, "لديك تذكرة بالفعل."), icon(E.Cross, "You already have a ticket.")) +
           ` <#${existing.id}>`
         );
 
@@ -127,8 +129,8 @@ async function handle(interaction) {
       if (category?.type !== ChannelType.GuildCategory ||
           !role || role.id === guild.id)
         return interaction.editReply(t(
-          "❌ النظام غير مجهز.",
-          "❌ Ticket system is not configured."
+          icon(E.Cross, "النظام غير مجهز."),
+          icon(E.Cross, "Ticket system is not configured.")
         ));
 
       const channel = await guild.channels.create({
@@ -170,12 +172,13 @@ async function handle(interaction) {
       });
 
       const embed = new EmbedBuilder()
-        .setColor("#A46A4E")
-        .setTitle(t("تذكرة الدعم", "Support Ticket"))
+        .setColor(COLOR)
+        .setTitle(icon(E.Ticket, t("تذكرة الدعم", "Support Ticket")))
         .setDescription(t(
           "اشرح مشكلتك وسيقوم فريق الدعم بمساعدتك.",
           "Describe your issue and our support team will assist you."
-        ));
+        ))
+        .setFooter({ text: "DartelX • Ticket System" });
 
       const row = new ActionRowBuilder()
         .addComponents(
@@ -197,7 +200,7 @@ async function handle(interaction) {
       });
 
       return interaction.editReply(
-        t("✅ تم إنشاء التذكرة:", "✅ Ticket created:") +
+        t(icon(E.Check, "تم إنشاء التذكرة:"), icon(E.Check, "Ticket created:")) +
         ` <#${channel.id}>`
       );
 
@@ -215,16 +218,16 @@ async function handle(interaction) {
 
   if (action === "claim") {
     if (!staff)
-      return reply(t("❌ للدعم فقط.", "❌ Support staff only."));
+      return reply(t(icon(E.Cross, "للدعم فقط."), icon(E.Cross, "Support staff only.")));
 
     if (claimed !== "unclaimed")
       return reply(t(
-        "❌ التذكرة مستلمة بالفعل.",
-        "❌ Ticket already claimed."
+        icon(E.Cross, "التذكرة مستلمة بالفعل."),
+        icon(E.Cross, "Ticket already claimed.")
       ));
 
     if (busy.has(channel.id))
-      return reply(t("⏳ انتظر قليلًا.", "⏳ Please wait."));
+      return reply(t(icon(E.Refresh, "انتظر قليلًا."), icon(E.Refresh, "Please wait.")));
 
     busy.add(channel.id);
 
@@ -238,8 +241,8 @@ async function handle(interaction) {
       );
 
       await channel.send(t(
-        `✅ استلم التذكرة <@${user.id}>.`,
-        `✅ Ticket claimed by <@${user.id}>.`
+        icon(E.Check, `استلم التذكرة <@${user.id}>.`),
+        icon(E.Check, `Ticket claimed by <@${user.id}>.`)
       ));
 
       return interaction.editReply(
@@ -253,12 +256,12 @@ async function handle(interaction) {
   if (action === "close") {
     if (!staff && user.id !== owner)
       return reply(t(
-        "❌ لا تملك الصلاحية.",
-        "❌ Access denied."
+        icon(E.Cross, "لا تملك الصلاحية."),
+        icon(E.Cross, "Access denied.")
       ));
 
     if (busy.has(channel.id))
-      return reply(t("⏳ انتظر قليلًا.", "⏳ Please wait."));
+      return reply(t(icon(E.Refresh, "انتظر قليلًا."), icon(E.Refresh, "Please wait.")));
 
     busy.add(channel.id);
 
@@ -274,8 +277,8 @@ async function handle(interaction) {
       if (!transcript?.isTextBased() ||
           transcript.id === channel.id)
         return interaction.editReply(t(
-          "❌ يجب إعداد روم سجل التذاكر أولًا.",
-          "❌ Configure a transcript channel first."
+          icon(E.Cross, "يجب إعداد روم سجل التذاكر أولًا."),
+          icon(E.Cross, "Configure a transcript channel first.")
         ));
 
       let messages = [];
@@ -317,8 +320,8 @@ async function handle(interaction) {
       });
 
       await interaction.editReply(t(
-        "✅ تم حفظ السجل وإغلاق التذكرة.",
-        "✅ Transcript saved. Closing ticket."
+        icon(E.Check, "تم حفظ السجل وإغلاق التذكرة."),
+        icon(E.Check, "Transcript saved. Closing ticket.")
       ));
 
       await channel.delete("Ticket closed");

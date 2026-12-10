@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder
@@ -30,18 +31,19 @@ module.exports = {
     ).catch(() => null);
 
     if (!user)
-      return ctx.reply(ar ? "❌ المستخدم غير موجود." : "❌ User not found.");
+      return ctx.reply(ar ? icon(E.Cross, "المستخدم غير موجود.") : icon(E.Cross, "User not found."));
 
     const banner = user.bannerURL({ size: 1024 });
 
     if (!banner)
-      return ctx.reply(ar ? "❌ المستخدم لا يمتلك خلفية." : "❌ This user has no banner.");
+      return ctx.reply(ar ? icon(E.Cross, "المستخدم لا يمتلك خلفية.") : icon(E.Cross, "This user has no banner."));
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(ar ? `خلفية ${user.username}` : `${user.username}'s Banner`)
+      .setColor(COLOR)
+      .setTitle(icon(E.Image, ar ? `خلفية ${user.username}` : `${user.username}'s Banner`))
       .setURL(banner)
-      .setImage(banner);
+      .setImage(banner)
+      .setFooter({ text: "DartelX • Banner" });
 
     return ctx.reply({ embeds: [embed] });
   }

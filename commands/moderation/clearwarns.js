@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   PermissionFlagsBits,
@@ -30,14 +31,14 @@ module.exports = {
     if (!ctx.member.permissions.has(
       PermissionFlagsBits.ModerateMembers
     ))
-      return ctx.reply(t("❌ لا تملك الصلاحية.", "❌ Missing permission."));
+      return ctx.reply(t(icon(E.Cross, "لا تملك الصلاحية."), icon(E.Cross, "Missing permission.")));
 
     const id = ctx.type === "slash"
       ? ctx.interaction.options.getUser("user").id
       : ctx.args[0]?.replace(/[<@!>]/g, "");
 
     if (!id || !/^\d{17,20}$/.test(id))
-      return ctx.reply(t("❌ حدد عضوًا.", "❌ Specify a member."));
+      return ctx.reply(t(icon(E.Cross, "حدد عضوًا."), icon(E.Cross, "Specify a member.")));
 
     if (ctx.type === "slash")
       await ctx.interaction.deferReply({
@@ -48,7 +49,7 @@ module.exports = {
       .catch(() => null);
 
     if (!target)
-      return ctx.reply(t("❌ العضو غير موجود.", "❌ Member not found."));
+      return ctx.reply(t(icon(E.Cross, "العضو غير موجود."), icon(E.Cross, "Member not found.")));
 
     if (
       target.id === ctx.guild.ownerId ||
@@ -59,13 +60,13 @@ module.exports = {
         ) >= 0
       )
     )
-      return ctx.reply(t("❌ لا يمكنك تعديل هذا العضو.", "❌ Cannot moderate this member."));
+      return ctx.reply(t(icon(E.Cross, "لا يمكنك تعديل هذا العضو."), icon(E.Cross, "Cannot moderate this member.")));
 
     const count = clearWarnings(ctx.guild.id, id);
 
     return ctx.reply(t(
-      `✅ تم حذف ${count} تحذير.`,
-      `✅ Cleared ${count} warnings.`
+      icon(E.Check, `تم حذف ${count} تحذير.`),
+      icon(E.Check, `Cleared ${count} warnings.`)
     ));
   }
 };

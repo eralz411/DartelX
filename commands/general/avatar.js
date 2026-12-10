@@ -1,3 +1,4 @@
+const { COLOR, E, icon } = require("../../utils/ui");
 const {
   SlashCommandBuilder,
   EmbedBuilder
@@ -27,15 +28,16 @@ module.exports = {
         : ctx.user;
 
     if (!user)
-      return ctx.reply(ar ? "❌ المستخدم غير موجود." : "❌ User not found.");
+      return ctx.reply(ar ? icon(E.Cross, "المستخدم غير موجود.") : icon(E.Cross, "User not found."));
 
     const url = user.displayAvatarURL({ size: 1024 });
 
     const embed = new EmbedBuilder()
-      .setColor("#A46A4E")
-      .setTitle(ar ? `صورة ${user.username}` : `${user.username}'s Avatar`)
+      .setColor(COLOR)
+      .setTitle(icon(E.Image, ar ? `صورة ${user.username}` : `${user.username}'s Avatar`))
       .setURL(url)
-      .setImage(url);
+      .setImage(url)
+      .setFooter({ text: "DartelX • Avatar" });
 
     return ctx.reply({ embeds: [embed] });
   }
