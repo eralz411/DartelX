@@ -15,6 +15,7 @@ const tickets = require("./systems/tickets");
 const welcome = require("./systems/welcome");
 const goodbye = require("./systems/goodbye");
 const logs = require("./systems/logs");
+const voiceLeveling = require("./systems/voice-leveling");
 
 const client = new Client({
   intents: [
@@ -86,7 +87,9 @@ function loadCommands(directory) {
 loadCommands(path.join(__dirname, "commands"));
 
 client.once(Events.ClientReady, async bot => {
-  console.log(`Online: ${bot.user.tag}`);
+    console.log(`Online: ${bot.user.tag}`);
+
+    voiceLeveling.start(bot);
 
   try {
     await bot.application.commands.set(
@@ -248,6 +251,10 @@ client.on(Events.GuildMemberAdd, member => {
 
 client.on(Events.GuildMemberRemove, member => {
   goodbye(member).catch(console.error);
+});
+
+client.on(Events.VoiceStateUpdate, (oldState, newState) => {
+  voiceLeveling.handle(oldState, newState).catch(console.error);
 });
 
 logs.register(client);

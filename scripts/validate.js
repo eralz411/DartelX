@@ -70,6 +70,22 @@ if (names.has("music")) {
   throw new Error("Music command is still registered");
 }
 
+for (const requiredCommand of ["rank", "leaderboard"]) {
+  if (!names.has(requiredCommand)) {
+    throw new Error(`Missing required command: ${requiredCommand}`);
+  }
+}
+
+for (const requiredFile of [
+  "utils/cards.js",
+  "utils/voice-levels.js",
+  "systems/voice-leveling.js"
+]) {
+  if (!fs.existsSync(path.join(root, requiredFile))) {
+    throw new Error(`Missing required leveling/card file: ${requiredFile}`);
+  }
+}
+
 const ui = fs.readFileSync(
   path.join(root, "utils/ui.js"),
   "utf8"
@@ -83,4 +99,5 @@ console.log(`Validated ${json.length} slash commands`);
 console.log("Slash toJSON validation passed");
 console.log("Arabic slash localization validation passed");
 console.log("Music removal validation passed");
+console.log("Rank, leaderboard, voice leveling and PNG modules validation passed");
 console.log("Midnight UI color validation passed");

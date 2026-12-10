@@ -32,6 +32,7 @@ const moderation = [
 const systems = [
     "setup",
     "rank",
+    "leaderboard",
     "suggest",
     "afk"
 ];
@@ -153,15 +154,15 @@ function build(client, owner, ar, category = "home") {
 
         if (
             category === "systems" &&
-            client.commands.has("rank")
+            (client.commands.has("rank") || client.commands.has("leaderboard"))
         ) {
             embed.addFields({
                 name: ar
                     ? "نظام المستويات"
                     : "Leveling System",
                 value: ar
-                    ? "اكتسب الخبرة واعرض مستواك ونسبة تقدمك باستخدام أمر rank."
-                    : "Earn XP and view your level and progress using rank."
+                    ? "اكتسب الخبرة واعرض بطاقة Text أو Voice والترتيب العام باستخدام rank و leaderboard."
+                    : "Earn Text or Voice XP and view your rank card and leaderboard with rank and leaderboard."
             });
         }
     }

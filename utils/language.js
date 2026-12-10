@@ -1,5 +1,5 @@
-const fs = require("node:fs");
 const path = require("node:path");
+const { readJson, writeJson } = require("./storage");
 
 const locales = {
   ar: require("../locales/ar.json"),
@@ -11,36 +11,15 @@ const directory = process.env.DATA_DIR ||
 
 const file = path.join(directory, "languages.json");
 
-let database = {
+let database = readJson(file, {
   users: {},
   guilds: {}
-};
-
-if (fs.existsSync(file)) {
-  try {
-    const value = JSON.parse(
-      fs.readFileSync(file, "utf8")
-    );
-
-    if (value && typeof value === "object")
-      database = value;
-  } catch (error) {
-    console.error("Unable to read language data:", error);
-  }
-
-  database.users ??= {};
-  database.guilds ??= {};
-}
+});
+database.users ??= {};
+database.guilds ??= {};
 
 function save() {
-  fs.mkdirSync(directory, { recursive: true });
-
-  fs.writeFileSync(
-    `${file}.tmp`,
-    JSON.stringify(database, null, 2)
-  );
-
-  fs.renameSync(`${file}.tmp`, file);
+  writeJson(file, database);
 }
 
 function getLanguage(ctx, scope = "effective") {
